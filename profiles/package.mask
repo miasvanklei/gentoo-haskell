@@ -2,6 +2,10 @@
 # Keep this header followed by an empty line (needed by pkgdev mask).
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
+# needs ghc-9.12
+>=dev-haskell/ghc-syntax-highlighter-0.0.13.0
+
+# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
 # Dead upstream
 # Removal on 2026-12-28.
 dev-haskell/sibe
@@ -107,14 +111,6 @@ dev-haskell/gi-javascriptcore
 # not available on musl. dev-haskell/cufft depends on dev-haskell/cuda.
 dev-haskell/cuda
 dev-haskell/cufft
-
-# hololeap <hololeap@protonmail.com> (2025-03-25)
-#
-# stylish-haskell still requires <ghc-lib-parser-9.9. Mask 9.10 until it
-# catches up.
->=dev-haskell/ghc-lib-parser-9.10
->=dev-haskell/ghc-lib-parser-ex-9.10
->=dev-haskell/ghc-syntax-highlighter-0.0.12
 
 # GdeVolpiano <xavier@wheredoibegin.fr> (2025-02-25)
 #
