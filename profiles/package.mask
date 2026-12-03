@@ -1,6 +1,16 @@
 # Package masks for the ::haskell overlay.
 # Keep this header followed by an empty line (needed by pkgdev mask).
 
+# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-12-02)
+# Superseded by OverloadedRecordDot / OverlodedRecordUpdate
+# Removal on 2027-01-01.
+dev-haskell/record-dot-preprocessor
+
+# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-30)
+# Deprecated
+# Removal on 2026-12-30.
+dev-haskell/witherable-class
+
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
 # needs ghc-9.12
 >=dev-haskell/ghc-syntax-highlighter-0.0.13.0
@@ -212,6 +222,7 @@ dev-haskell/country-codes
 >=dev-haskell/cabal-test-3.14.1.0
 >=dev-haskell/exceptions-0.10.9
 >=dev-haskell/ghc-exactprint-1.12.0.0
+>=dev-haskell/ghc-lib-9.12
 >=dev-haskell/ghc-platform-9.12.1
 >=dev-haskell/ghc-toolchain-9.12.1
 >=dev-haskell/haddock-2.30.0
@@ -225,6 +236,7 @@ dev-haskell/country-codes
 >=dev-haskell/singletons-th-3.5
 >=dev-haskell/singletons-base-3.5
 >=dev-haskell/singletons-base-code-generator-0.1
+>=dev-haskell/stack-3.11
 
 # hololeap <hololeap@protonmail.com> (2024-06-09)
 #

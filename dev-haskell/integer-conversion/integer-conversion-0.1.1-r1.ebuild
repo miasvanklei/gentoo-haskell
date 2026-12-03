@@ -17,6 +17,11 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
+CABAL_CHDEPS=(
+	'primitive   ^>=0.9.0.0' 'primitive   >=0.9.0.0'
+	'QuickCheck        ^>=2.14.3 || ^>=2.15 || ^>=2.16.0.0 || ^>=2.17.1.0' 'QuickCheck        ^>=2.14.3 || ^>=2.15 || ^>=2.16.0.0 || ^>=2.17.1.0 || ^>=2.18.0.0 || ^>=2.19.0.0'
+	)
+
 RDEPEND=">=dev-haskell/primitive-0.9.0.0:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 	dev-haskell/text:=[profile?]
@@ -25,6 +30,6 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( >=dev-haskell/tasty-quickcheck-0.10.2 <dev-haskell/tasty-quickcheck-0.12
 		dev-haskell/text
-		>=dev-haskell/quickcheck-2.14.3 <dev-haskell/quickcheck-2.16
+		>=dev-haskell/quickcheck-2.14.3 <dev-haskell/quickcheck-2.20
 		>=dev-haskell/tasty-1.4.3 <dev-haskell/tasty-1.6 )
 "
