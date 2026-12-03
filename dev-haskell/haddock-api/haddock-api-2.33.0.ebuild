@@ -60,4 +60,4 @@ src_configure() {
 		--flag=-in-ghc-tree
 }
 
-CABAL_CORE_LIB_GHC_PV="9.14.1 9.14.1.20261110"
+CABAL_CORE_LIB_GHC_PV="9.14.1 9.14.2"
