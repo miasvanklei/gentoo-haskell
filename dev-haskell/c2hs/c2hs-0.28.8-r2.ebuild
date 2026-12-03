@@ -33,10 +33,6 @@ DEPEND="${RDEPEND}
 		dev-haskell/text )
 "
 
-CABAL_CHDEPS=(
-	'language-c >= 0.7.1 && < 0.10' 'language-c >= 0.7.1 && < 0.11'
-)
-
 src_configure() {
 	haskell-cabal_src_configure \
 		--flag=-regression
