@@ -19,12 +19,16 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
-RDEPEND=">=dev-haskell/cabal-syntax-3.15:=[profile?] <dev-haskell/cabal-syntax-3.17:=[profile?]
+RDEPEND=">=dev-haskell/cabal-syntax-3.16.1.0:=[profile?] <dev-haskell/cabal-syntax-3.17:=[profile?]
 	>=dev-haskell/parsec-3.1.13.0:=[profile?] <dev-haskell/parsec-3.2:=[profile?]
 	>=dev-lang/ghc-9.8.4:=
 "
 DEPEND="${RDEPEND}
 "
+
+CABAL_CHDEPS=(
+	'unix  >= 2.8.6.0 && < 2.9' 'unix  >= 2.8.5.0'
+)
 
 src_configure() {
 	haskell-cabal_src_configure \

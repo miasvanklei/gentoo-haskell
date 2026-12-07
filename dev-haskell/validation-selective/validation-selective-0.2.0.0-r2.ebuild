@@ -31,7 +31,7 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/doctest-0.16 <dev-haskell/doctest-1
 		>=dev-haskell/hedgehog-1.0
 		>=dev-haskell/hspec-2.7.1 <dev-haskell/hspec-3
-		>=dev-haskell/hspec-hedgehog-0.0.1.1 <dev-haskell/hspec-hedgehog-0.2
+		>=dev-haskell/hspec-hedgehog-0.0.1.1 <dev-haskell/hspec-hedgehog-0.4
 		>=dev-haskell/text-1.2.3 <dev-haskell/text-2.2 )
 "
 
