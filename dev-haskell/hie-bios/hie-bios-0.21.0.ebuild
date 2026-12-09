@@ -17,6 +17,7 @@ KEYWORDS="~amd64"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.21.0-disable-network-tests.patch"
+	"${FILESDIR}/ghc-9.14.2.patch"
 )
 
 RDEPEND=">=dev-haskell/aeson-1.4.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
