@@ -19,6 +19,7 @@ IUSE="executable"
 PATCHES=(
 	"${FILESDIR}/${PN}-0.7.0.0-disable-flaky-tests.patch"
 	"${FILESDIR}/${PN}-0.6.0.0-add-executable-flag.patch"
+	"${FILESDIR}/${P}-drop-hie-compat.patch"
 )
 
 CABAL_TEST_REQUIRED_BINS=(
@@ -28,8 +29,6 @@ CABAL_TEST_REQUIRED_BINS=(
 RDEPEND=">=dev-haskell/algebraic-graphs-0.3:=[profile?]
 	>=dev-haskell/ansi-terminal-0.9:=[profile?]
 	dev-haskell/extra:=[profile?]
-	dev-haskell/ghc-paths:=[profile?]
-	>=dev-haskell/hie-compat-0.3:=[profile?] <dev-haskell/hie-compat-0.4:=[profile?]
 	dev-haskell/lucid:=[profile?]
 	dev-haskell/optparse-applicative:=[profile?]
 	dev-haskell/sqlite-simple:=[profile?]
@@ -37,6 +36,9 @@ RDEPEND=">=dev-haskell/algebraic-graphs-0.3:=[profile?]
 	dev-haskell/text:=[profile?]
 	>=dev-lang/ghc-8.6:=[profile?] <dev-lang/ghc-9.15:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
+	executable? (
+		dev-haskell/ghc-paths:=[profile?]
+	)
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
