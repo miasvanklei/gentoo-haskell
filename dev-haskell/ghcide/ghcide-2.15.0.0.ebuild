@@ -77,6 +77,10 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.6.3.0
 "
 
+PATCHES=(
+	"${FILESDIR}/ghc-9.14.2.patch"
+)
+
 src_configure() {
 	haskell-cabal_src_configure \
 		--flag=-ekg \
