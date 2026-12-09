@@ -19,9 +19,6 @@ KEYWORDS="~amd64"
 
 # Disabled:
 # - hls_plugins_fourmolu: Requires masked package fourmolu
-# - hls_plugins_ormolu: Requires masked package ormolu
-# - hls_plugins_stan: Depends on ghc >8.8.1 <=9.2.3 || >=9.4.0 <9.10.0
-# - hls_plugins_case-split: Depends on ghc >=9.14
 IUSE="
 	examples
 	ghcide-bench
@@ -32,6 +29,7 @@ IUSE="
 	+hls_plugins_cabal-fmt
 	+hls_plugins_cabal-gild
 	+hls_plugins_call-hierarchy
+	+hls_plugins_case-split
 	+hls_plugins_change-type-signature
 	+hls_plugins_class
 	+hls_plugins_code-range
@@ -40,9 +38,10 @@ IUSE="
 	+hls_plugins_explicit-fixity
 	+hls_plugins_export
 	+hls_plugins_gadt
-	hls_plugins_hlint
+	+hls_plugins_hlint
 	+hls_plugins_import-lens
 	+hls_plugins_notes
+	+hls_plugins_ormolu
 	+hls_plugins_overloaded-record-dot
 	+hls_plugins_pragmas
 	+hls_plugins_qualify-imported-names
@@ -51,11 +50,13 @@ IUSE="
 	+hls_plugins_semantic-tokens
 	+hls_plugins_signature-help
 	+hls_plugins_splice
+	+hls_plugins_stan
 	hls_plugins_stylish-haskell
 "
 
 REQUIRED_USE="
 	ghcide-bench? ( ghcide-bench-lib )
+	hls_plugins_case-split? ( hls_plugins_refactor )
 	hls_plugins_rename? ( hls_plugins_refactor )
 	hls_plugins_splice? ( hls_plugins_refactor )
 	hls_plugins_gadt? ( hls_plugins_refactor )
@@ -65,6 +66,7 @@ RESTRICT="test" # Depends on masked ghcide-test-utils
 
 PATCHES=(
 	"${FILESDIR}/${PN}-2.15.0.0-add-bench-flags.patch"
+	"${FILESDIR}/build-hlint-plugin.patch"
 )
 
 CABAL_TEST_REQUIRED_BINS=(
@@ -73,13 +75,6 @@ CABAL_TEST_REQUIRED_BINS=(
 
 # Disabled:
 # hls_plugins_fourmolu? ( )
-# hls_plugins_ormolu? ( )
-# hls_plugins_stan? ( )
-# hls_plugins_case-split? (
-# 	>=dev-haskell/ghc-exactprint-1.14.1.0
-# 	dev-haskell/lens:=[profile?]
-# 	dev-haskell/syb:=[profile?]
-# )
 RDEPEND="
 	dev-haskell/aeson:=[profile?]
 	dev-haskell/aeson-pretty:=[profile?]
@@ -92,7 +87,6 @@ RDEPEND="
 	~dev-haskell/hls-plugin-api-2.15.0.0:=[profile?]
 	>=dev-haskell/lsp-2.8:=[profile?] <dev-haskell/lsp-2.9
 	>=dev-haskell/lsp-types-2.4:=[profile?] <dev-haskell/lsp-types-2.5
-	dev-haskell/markdown-unlit:=[profile?]
 	dev-haskell/optparse-applicative:=[profile?]
 	dev-haskell/optparse-simple:=[profile?]
 	>=dev-haskell/prettyprinter-1.7:=[profile?]
@@ -103,6 +97,7 @@ RDEPEND="
 	>=dev-lang/ghc-9.6:=
 	examples? (
 		dev-haskell/aeson:=[profile?]
+		dev-haskell/markdown-unlit:=[profile?]
 		dev-haskell/unordered-containers:=[profile?]
 	)
 	ghcide-bench? (
@@ -157,6 +152,13 @@ RDEPEND="
 		dev-haskell/lens:=[profile?]
 		dev-haskell/sqlite-simple:=[profile?]
 	)
+	hls_plugins_case-split? (
+		dev-haskell/aeson:=[profile?]
+		>=dev-haskell/ghc-exactprint-1.14.1.0:=[profile?] <dev-haskell/ghc-exactprint-1.15.0.0
+		dev-haskell/hashable:=[profile?]
+		dev-haskell/lens:=[profile?]
+		dev-haskell/syb:=[profile?]
+	)
 	hls_plugins_change-type-signature? (
 		dev-haskell/regex-tdfa:=[profile?]
 		dev-haskell/syb:=[profile?]
@@ -206,7 +208,6 @@ RDEPEND="
 		dev-haskell/aeson:=[profile?]
 		dev-haskell/apply-refact:=[profile?]
 		dev-haskell/hashable:=[profile?]
-		dev-haskell/ghc-lib-parser:=[profile?]
 		dev-haskell/ghc-lib-parser-ex:=[profile?]
 		>=dev-haskell/hlint-3.5:=[profile?]
 		dev-haskell/lens:=[profile?]
@@ -226,6 +227,10 @@ RDEPEND="
 		>=dev-haskell/regex-tdfa-1.3.1:=[profile?]
 		dev-haskell/text-rope:=[profile?]
 		dev-haskell/unordered-containers:=[profile?]
+	)
+	hls_plugins_ormolu? (
+		>=dev-haskell/ormolu-0.1.2:=[profile?] <dev-haskell/ormolu-0.9:=[profile?]
+		>=dev-haskell/process-extras-0.7.1:=[profile?]
 	)
 	hls_plugins_overloaded-record-dot? (
 		dev-haskell/aeson:=[profile?]
@@ -262,7 +267,6 @@ RDEPEND="
 		dev-haskell/aeson:=[profile?]
 		dev-haskell/hashable:=[profile?]
 		>=dev-haskell/hiedb-0.8:=[profile?] <dev-haskell/hiedb-0.9
-		dev-haskell/hie-compat:=[profile?]
 		dev-haskell/lens:=[profile?]
 		dev-haskell/mod:=[profile?]
 		dev-haskell/syb:=[profile?]
@@ -284,6 +288,9 @@ RDEPEND="
 		dev-haskell/lens:=[profile?]
 		dev-haskell/syb:=[profile?]
 	)
+	hls_plugins_stan? (
+		dev-haskell/stan:=[profile?]
+	)
 	hls_plugins_stylish-haskell? (
 		>=dev-haskell/stylish-haskell-0.12:=[profile?] <dev-haskell/stylish-haskell-0.16
 	)
@@ -291,11 +298,7 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-2.4.0.1
 "
-BDEPEND="
-	~dev-haskell/hls-test-utils-2.15.0.0
-	dev-haskell/lsp-test
-	dev-util/shake
-"
+
 #	test? (
 #		# Test deps must be rewritten
 #	)
@@ -309,6 +312,7 @@ src_configure() {
 		$(cabal_flag hls_plugins_cabal-fmt cabalfmt)
 		$(cabal_flag hls_plugins_cabal-gild cabalgild)
 		$(cabal_flag hls_plugins_call-hierarchy callHierarchy)
+		$(cabal_flag hls_plugins_case-split caseSplit)
 		$(cabal_flag hls_plugins_change-type-signature changeTypeSignature)
 		$(cabal_flag hls_plugins_class class)
 		$(cabal_flag hls_plugins_code-range codeRange)
@@ -320,6 +324,7 @@ src_configure() {
 		$(cabal_flag hls_plugins_hlint hlint)
 		$(cabal_flag hls_plugins_import-lens importLens)
 		$(cabal_flag hls_plugins_notes notes)
+		$(cabal_flag hls_plugins_ormolu ormolu)
 		$(cabal_flag hls_plugins_overloaded-record-dot overloadedRecordDot)
 		$(cabal_flag hls_plugins_pragmas pragmas)
 		$(cabal_flag hls_plugins_qualify-imported-names qualifyImportedNames)
@@ -328,6 +333,7 @@ src_configure() {
 		$(cabal_flag hls_plugins_semantic-tokens semanticTokens)
 		$(cabal_flag hls_plugins_signature-help signatureHelp)
 		$(cabal_flag hls_plugins_splice splice)
+		$(cabal_flag hls_plugins_stan stan)
 		$(cabal_flag hls_plugins_stylish-haskell stylishhaskell)
 
 		# Test flags
@@ -336,14 +342,11 @@ src_configure() {
 		$(cabal_flag ghcide-test-exe test-exe)
 
 		# Disabled plugins
-		--flag=-caseSplit
 		--flag=-fourmolu
-		--flag=-ormolu
-		--flag=-stan
 
 		# Unwanted misc flags
 		--flag=-dynamic
-		--flag=ghc-lib
+		--flag=-ghc-lib
 		--flag=ignore-plugins-ghc-bounds
 		--flag=-pedantic
 		--flag=-isolateCabalfmtTests
@@ -351,4 +354,9 @@ src_configure() {
 	)
 
 	haskell-cabal_src_configure "${config_flags[@]}"
+}
+
+src_compile() {
+	export LD_LIBRARY_PATH="${S}/dist/build/hls-refactor-plugin:${S}/dist/build/hls-exactprint-utils"
+	haskell-cabal_src_compile
 }
