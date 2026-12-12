@@ -19,8 +19,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 RESTRICT=test # needs unprefixed 'cpp'
 
-RDEPEND="
-	dev-haskell/dlist:=
+RDEPEND="dev-haskell/dlist:=
 	>=dev-haskell/language-c-0.7.1:= <dev-haskell/language-c-0.11:=
 	>=dev-lang/ghc-9.0.2:=
 "
