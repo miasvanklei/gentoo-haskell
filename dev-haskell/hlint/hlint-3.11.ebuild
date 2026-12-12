@@ -15,11 +15,12 @@ HOMEPAGE="https://github.com/ndmitchell/hlint#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-IUSE="emacs +ghc-lib +gpl hsyaml +threads test"
+IUSE="emacs ghc-lib +gpl hsyaml +threads test"
 RESTRICT="!test? ( test )"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-3.3.6-change-refactor-name.patch"
+	"${FILESDIR}/ghc-9.14.patch"
 )
 
 RDEPEND="
@@ -32,14 +33,19 @@ RDEPEND="
 	>=dev-haskell/extra-1.7.3:=[profile?]
 	dev-haskell/file-embed:=[profile?]
 	>=dev-haskell/filepattern-0.1.1:=[profile?]
-	>=dev-haskell/ghc-lib-parser-9.12:=[profile?] <dev-haskell/ghc-lib-parser-9.13:=[profile?]
-	>=dev-haskell/ghc-lib-parser-ex-9.12:=[profile?] <dev-haskell/ghc-lib-parser-ex-9.13:=[profile?]
 	>=dev-haskell/refact-0.3:=[profile?]
 	dev-haskell/text:=[profile?]
 	>=dev-haskell/uniplate-1.5:=[profile?]
 	dev-haskell/unordered-containers:=[profile?]
 	dev-haskell/utf8-string:=[profile?]
 	dev-haskell/vector:=[profile?]
+	ghc-lib? (
+		>=dev-haskell/ghc-lib-parser-9.14:=[profile?] <dev-haskell/ghc-lib-parser-9.15:=[profile?]
+	)
+	!ghc-lib? (
+		>=dev-lang/ghc-9.14:= <dev-lang/ghc-9.15:=
+		>=dev-haskell/ghc-lib-parser-ex-9.14:=[profile?] <dev-haskell/ghc-lib-parser-ex-9.15:=[profile?]
+	)
 	>=dev-lang/ghc-9.0.2:=
 	gpl? ( >=dev-haskell/hscolour-1.21:=[profile?] )
 	hsyaml? ( >=dev-haskell/hsyaml-0.2:=[profile?]

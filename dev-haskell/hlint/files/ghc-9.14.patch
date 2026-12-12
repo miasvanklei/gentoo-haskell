@@ -1,59 +1,32 @@
-From ba7b2d0a0faabc5fcf2e57ffdeffd793f2fdcc3d Mon Sep 17 00:00:00 2001
-From: Shayne Fletcher <shayne@shaynefletcher.org>
-Date: Sat, 15 Mar 2025 14:40:12 -0400
-Subject: [PATCH] updates for GHC HEAD
-
----
- hlint.cabal              | 10 +++++---
- src/Config/Compute.hs    |  3 ++-
- src/GHC/Util/Brackets.hs |  8 ++----
- src/GHC/Util/FreeVars.hs |  7 +++---
- src/GHC/Util/HsExpr.hs   | 12 ++++-----
- src/GHC/Util/Unify.hs    | 31 ++++++++++++++++++-----
- src/GHC/Util/View.hs     |  7 +++---
- src/Hint/Bracket.hs      | 20 ++++-----------
- src/Hint/Lambda.hs       |  8 +++---
- src/Hint/ListRec.hs      |  9 ++++---
- src/Hint/Monad.hs        |  3 ++-
- src/Hint/Naming.hs       |  4 +--
- src/Hint/NewType.hs      | 53 ++++++++++++++++++++--------------------
- src/Hint/Pattern.hs      | 26 +++++++++++---------
- src/Hint/Smell.hs        |  3 ++-
- 15 files changed, 110 insertions(+), 94 deletions(-)
-
-diff --git a/hlint.cabal b/hlint.cabal
-index 2857393a..58a52c9b 100644
 --- a/hlint.cabal
 +++ b/hlint.cabal
-@@ -81,16 +81,16 @@ library
-         deriving-aeson >= 0.2,
-         filepattern >= 0.1.1
+@@ -91,16 +91,16 @@ library
+     , utf8-string
+     , vector
  
--    if !flag(ghc-lib) && impl(ghc >= 9.12.1) && impl(ghc < 9.13.0)
-+    if !flag(ghc-lib) && impl(ghc >= 9.14.1) && impl(ghc < 9.15.0)
-       build-depends:
--        ghc == 9.12.*,
-+        ghc == 9.14.*,
-         ghc-boot-th,
-         ghc-boot
-     else
-       build-depends:
--          ghc-lib-parser == 9.12.*
-+          ghc-lib-parser == 9.14.*
+-  if ((!flag(ghc-lib) && impl(ghc >=9.12.1)) && impl(ghc <9.13.0))
++  if ((!flag(ghc-lib) && impl(ghc >=9.14.1)) && impl(ghc <9.15.0))
      build-depends:
--        ghc-lib-parser-ex >= 9.12.0.0 && < 9.13.0
-+        ghc-lib-parser-ex >= 9.14 && < 9.15
+-        ghc          >=9.12 && <9.13
++        ghc          >=9.13 && <9.15
+       , ghc-boot
+       , ghc-boot-th
  
-     if flag(gpl)
-         build-depends: hscolour >= 1.21
+   else
+-    build-depends: ghc-lib-parser >=9.12 && <9.13
++    build-depends: ghc-lib-parser >=9.14 && <9.15
+ 
+-  build-depends:    ghc-lib-parser-ex >=9.12 && <9.13
++  build-depends:    ghc-lib-parser-ex >=9.14 && <9.15
+ 
+   if flag(gpl)
+     build-depends: hscolour >=1.21
 @@ -185,3 +185,5 @@ executable hlint
-     ghc-options:        -rtsopts -with-rtsopts=-A32m
-     if flag(threaded)
-         ghc-options:    -threaded
-+    if os(darwin)
-+        ld-options:     -framework Security
-diff --git a/src/Config/Compute.hs b/src/Config/Compute.hs
-index e916179a..67e9077b 100644
+ 
+   if flag(threaded)
+     ghc-options: -threaded
++  if os(darwin)
++    ld-options: -framework Security
 --- a/src/Config/Compute.hs
 +++ b/src/Config/Compute.hs
 @@ -9,6 +9,7 @@ import GHC.Util
@@ -73,8 +46,6 @@ index e916179a..67e9077b 100644
      = if length pats == length ps then findExp name (vs++ps) $ unLoc x else []
      where ps = [rdrNameStr x | L _ (VarPat _ x) <- pats]
  findExp name vs HsLam{} = []
-diff --git a/src/GHC/Util/Brackets.hs b/src/GHC/Util/Brackets.hs
-index c3f27c8a..60d00573 100644
 --- a/src/GHC/Util/Brackets.hs
 +++ b/src/GHC/Util/Brackets.hs
 @@ -35,7 +35,7 @@ instance Brackets (LocatedA (HsExpr GhcPs)) where
@@ -117,8 +88,6 @@ index c3f27c8a..60d00573 100644
        isSignedLit HsFloatPrim{} = True
        isSignedLit HsDoublePrim{} = True
        isSignedLit _ = False
-diff --git a/src/GHC/Util/FreeVars.hs b/src/GHC/Util/FreeVars.hs
-index 315150c3..bb31b820 100644
 --- a/src/GHC/Util/FreeVars.hs
 +++ b/src/GHC/Util/FreeVars.hs
 @@ -18,6 +18,7 @@ import Data.Generics.Uniplate.DataOnly
@@ -156,8 +125,6 @@ index 315150c3..bb31b820 100644
  
  instance AllVars (LocatedAn NoEpAnns (GRHS GhcPs (LocatedA (HsExpr GhcPs)))) where
    allVars (L _ (GRHS _ guards expr)) = Vars (bound gs) (free gs ^+ (freeVars expr ^- bound gs)) where gs = allVars guards
-diff --git a/src/GHC/Util/HsExpr.hs b/src/GHC/Util/HsExpr.hs
-index 8727dba3..1211f664 100644
 --- a/src/GHC/Util/HsExpr.hs
 +++ b/src/GHC/Util/HsExpr.hs
 @@ -33,6 +33,7 @@ import Control.Monad.Trans.Writer.CPS
@@ -187,14 +154,14 @@ index 8727dba3..1211f664 100644
           -- 'z[(y)/x]'.
        | occNameStr x `notElem` vars y && length [() | Unqual a <- universeBi z, a == rdrNameOcc x] <= 1 ->
 @@ -251,12 +252,11 @@ niceLambdaR parent = go
- -- Base case. Just a good old fashioned lambda.
- niceLambdaR ss e =
-   let grhs = noLocA $ GRHS noAnn [] e :: LGRHS GhcPs (LHsExpr GhcPs)
--      grhss = GRHSs {grhssExt = emptyComments, grhssGRHSs=[grhs], grhssLocalBinds=EmptyLocalBinds noExtField}
-+      grhss = GRHSs {grhssExt = emptyComments, grhssGRHSs=fromList [grhs], grhssLocalBinds=EmptyLocalBinds noExtField}
-       match = noLocA $ Match {m_ext=noExtField, m_ctxt=LamAlt LamSingle, m_pats=noLocA $ map strToPat ss, m_grhss=grhss} :: LMatch GhcPs (LHsExpr GhcPs)
-       matchGroup = MG {mg_ext=Generated OtherExpansion SkipPmc, mg_alts=noLocA [match]}
-   in (noLocA $ HsLam noAnn LamSingle matchGroup, const [])
+     -- Base case. Just a good old fashioned lambda.
+     go ss e =
+       let grhs = noLocA $ GRHS noAnn [] e :: LGRHS GhcPs (LHsExpr GhcPs)
+-          grhss = GRHSs {grhssExt = emptyComments, grhssGRHSs=[grhs], grhssLocalBinds=EmptyLocalBinds noExtField}
++          grhss = GRHSs {grhssExt = emptyComments, grhssGRHSs=fromList [grhs], grhssLocalBinds=EmptyLocalBinds noExtField}
+           match = noLocA $ Match {m_ext=noExtField, m_ctxt=LamAlt LamSingle, m_pats=noLocA $ map strToPat ss, m_grhss=grhss} :: LMatch GhcPs (LHsExpr GhcPs)
+           matchGroup = MG {mg_ext=Generated OtherExpansion SkipPmc, mg_alts=noLocA [match]}
+       in (noLocA $ HsLam noAnn LamSingle matchGroup, const [])
  
 -
  -- 'case' and 'if' expressions have branches, nothing else does (this
@@ -215,8 +182,6 @@ index 8727dba3..1211f664 100644
        where  (as, bs) = splitAt (length ns) xs
      g [] [] = []
      g _ _ = error "GHC.Util.HsExpr.replaceBranches': internal invariant failed, lists are of differing lengths"
-diff --git a/src/GHC/Util/Unify.hs b/src/GHC/Util/Unify.hs
-index 66f3a497..444825e7 100644
 --- a/src/GHC/Util/Unify.hs
 +++ b/src/GHC/Util/Unify.hs
 @@ -120,6 +120,9 @@ unify' nm root x y
@@ -274,8 +239,6 @@ index 66f3a497..444825e7 100644
      | Just (y :: SrcSpan) <- cast y = Just mempty
  
      | otherwise = unifyDef' nm x y
-diff --git a/src/GHC/Util/View.hs b/src/GHC/Util/View.hs
-index e283a63f..198cf465 100644
 --- a/src/GHC/Util/View.hs
 +++ b/src/GHC/Util/View.hs
 @@ -13,6 +13,7 @@ import GHC.Types.SrcLoc
@@ -310,8 +273,6 @@ index e283a63f..198cf465 100644
  pattern SimpleLambda :: [LocatedA (Pat GhcPs)] -> LocatedA (HsExpr GhcPs) -> LocatedA (HsExpr GhcPs)
 -pattern SimpleLambda vs body <- L _ (HsLam _ LamSingle (MG _ (L _ [L _ (Match _ _ (L _ vs) (GRHSs _ [L _ (GRHS _ [] body)] ((EmptyLocalBinds _))))])))
 +pattern SimpleLambda vs body <- L _ (HsLam _ LamSingle (MG _ (L _ [L _ (Match _ _ (L _ vs) (GRHSs _ (L _ (GRHS _ [] body) :| []) ((EmptyLocalBinds _))))])))
-diff --git a/src/Hint/Bracket.hs b/src/Hint/Bracket.hs
-index 7ecce269..307907d7 100644
 --- a/src/Hint/Bracket.hs
 +++ b/src/Hint/Bracket.hs
 @@ -245,24 +245,14 @@ bracketError :: (Outputable a, Outputable b, Brackets (LocatedA b)) => String ->
@@ -344,8 +305,6 @@ index 7ecce269..307907d7 100644
  fieldDecl _ = []
  
  -- This function relies heavily on fixities having been applied to the
-diff --git a/src/Hint/Lambda.hs b/src/Hint/Lambda.hs
-index ba00079d..c1142355 100644
 --- a/src/Hint/Lambda.hs
 +++ b/src/Hint/Lambda.hs
 @@ -117,7 +117,9 @@ module Hint.Lambda(lambdaHint) where
@@ -385,8 +344,6 @@ index ba00079d..c1142355 100644
  
      -- Remove variables that occur in the function name or patterns with wildcards
      vars = filter (\s -> s `Set.notMember` used && Just s /= funName) substVars
-diff --git a/src/Hint/ListRec.hs b/src/Hint/ListRec.hs
-index 53c0e62a..c75d98f7 100644
 --- a/src/Hint/ListRec.hs
 +++ b/src/Hint/ListRec.hs
 @@ -35,6 +35,7 @@ import Hint.Type (DeclHint, Severity(Suggestion, Warning), idea, toSSA)
@@ -432,8 +389,6 @@ index 53c0e62a..c75d98f7 100644
 +readPat (L _ (ConPat _ (L _ n) (PrefixCon [])))
    | n == nameRdrName nilDataConName = Just $ Right BNil
  readPat _ = Nothing
-diff --git a/src/Hint/Monad.hs b/src/Hint/Monad.hs
-index 8f8a4f06..2e67fb9f 100644
 --- a/src/Hint/Monad.hs
 +++ b/src/Hint/Monad.hs
 @@ -89,6 +89,7 @@ import Data.Generics.Uniplate.DataOnly
@@ -453,8 +408,6 @@ index 8f8a4f06..2e67fb9f 100644
              match = noLocA $ Match noExtField (FunRhs p Prefix NoSrcStrict noAnn) (noLocA []) grhss
              fb = noLocA $ FunBind noExtField p (MG (Generated OtherExpansion SkipPmc) (noLocA [match]))
              binds = [fb]
-diff --git a/src/Hint/Naming.hs b/src/Hint/Naming.hs
-index 78d0d7e6..2169d796 100644
 --- a/src/Hint/Naming.hs
 +++ b/src/Hint/Naming.hs
 @@ -90,12 +90,12 @@ shorten :: LHsDecl GhcPs -> LHsDecl GhcPs
@@ -472,8 +425,6 @@ index 78d0d7e6..2169d796 100644
  
  shortenLGRHS :: LGRHS GhcPs (LHsExpr GhcPs) -> LGRHS GhcPs (LHsExpr GhcPs)
  shortenLGRHS (L locGRHS (GRHS ttg0 guards (L locExpr _))) =
-diff --git a/src/Hint/NewType.hs b/src/Hint/NewType.hs
-index d06be1a3..6dcf0e68 100644
 --- a/src/Hint/NewType.hs
 +++ b/src/Hint/NewType.hs
 @@ -57,7 +57,7 @@ newtypeHintDecl :: LHsDecl GhcPs -> [Idea]
@@ -556,8 +507,6 @@ index d06be1a3..6dcf0e68 100644
  dropConsBang x = x
  
  isUnboxedTuple :: HsType GhcPs -> Bool
-diff --git a/src/Hint/Pattern.hs b/src/Hint/Pattern.hs
-index 1b642547..b84ac3f5 100644
 --- a/src/Hint/Pattern.hs
 +++ b/src/Hint/Pattern.hs
 @@ -62,14 +62,16 @@ module Hint.Pattern(patternHint) where
@@ -652,8 +601,34 @@ index 1b642547..b84ac3f5 100644
    | occNameStr x == occNameStr y =
        [suggest "Redundant case" (reLoc o) (reLoc e) [r]]
    where
-diff --git a/src/Hint/Smell.hs b/src/Hint/Smell.hs
-index 780923c8..06f9c72a 100644
+--- a/src/Hint/Restrict.hs
++++ b/src/Hint/Restrict.hs
+@@ -365,18 +365,19 @@
+         _ -> []
+ 
+ -- | A map from the source span of a name to the visible type applications
+--- attached to it. Each @\@T@ is a separate 'HsAppType' node (or an element of a
+--- constructor pattern's type-argument list), and every node in an application
+--- chain shares the head name's source span, so summing gives the count.
++-- attached to it. Each @\@T@ is a separate 'HsAppType' node (or an 'InvisPat'
++-- element in a constructor pattern's argument list), and every node in an
++-- application chain shares the head name's source span, so summing gives the count.
+ typeApplicationCounts :: [LHsDecl GhcPs] -> Map SrcSpanD TypeAppCount
+ typeApplicationCounts decls = Map.fromListWith addTypeAppCounts $
+     [ (SrcSpanD (locA (getLoc h)), countTypeApps [ty])
+     | L _ (HsAppType _ fun (HsWC _ ty)) <- universeBi decls :: [LHsExpr GhcPs]
+     , Just h <- [typeAppHead fun]
+     ] ++
+-    [ (SrcSpanD (locA (getLoc name)), countTypeApps [t | HsConPatTyArg _ (HsTP _ t) <- tyArgs])
+-    | L _ (ConPat _ name (PrefixCon tyArgs _)) <- universeBi decls :: [LPat GhcPs]
+-    , not $ null tyArgs
++    [ (SrcSpanD (locA (getLoc name)), countTypeApps tys)
++    | L _ (ConPat _ name (PrefixCon args)) <- universeBi decls :: [LPat GhcPs]
++    , let tys = [t | L _ (InvisPat _ (HsTP _ t)) <- args]
++    , not $ null tys
+     ]
+ 
+ -- | A wildcard argument, as in @fromIntegral \@_ \@_@, leaves the type just as
 --- a/src/Hint/Smell.hs
 +++ b/src/Hint/Smell.hs
 @@ -81,6 +81,7 @@ import Config.Type
