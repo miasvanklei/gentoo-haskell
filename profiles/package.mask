@@ -52,11 +52,14 @@ dev-haskell/witherable-class
 >=dev-haskell/cabal-quickcheck-3.16
 >=dev-haskell/cabal-syntax-3.16
 >=dev-haskell/cabal-test-3.16
+>=dev-haskell/ghc-lib-parser-9.14
+>=dev-haskell/ghc-lib-parser-ex-9.14
 >=dev-haskell/ghc-platform-9.14
 >=dev-haskell/ghc-toolchain-9.14
 >=dev-haskell/haddock-2.33
 >=dev-haskell/haddock-api-2.33
 >=dev-haskell/hadrian-9.14
+>=dev-haskell/hlint-3.12
 >=dev-haskell/ghc-exactprint-1.14
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
