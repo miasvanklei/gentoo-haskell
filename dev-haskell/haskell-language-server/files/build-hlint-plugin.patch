@@ -20,6 +20,15 @@
      buildable: False
    exposed-modules:  Ide.Plugin.Hlint
    hs-source-dirs:   plugins/hls-hlint-plugin/src
+@@ -730,7 +730,7 @@
+     , filepath
+     , ghcide                == 2.15.0.0
+     , hashable
+-    , hlint                 >= 3.5 && < 3.11
++    , hlint                 >= 3.5 && < 3.12
+     , hls-plugin-api        == 2.15.0.0
+     , lens
+     , mtl
 @@ -772,8 +770,7 @@
    -- Hlint isn't compatible with GHC 9.10, and crashes in subtle ways.
    -- See https://github.com/haskell/haskell-language-server/issues/4674
