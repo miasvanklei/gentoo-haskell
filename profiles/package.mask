@@ -52,6 +52,7 @@ dev-haskell/witherable-class
 >=dev-haskell/cabal-quickcheck-3.16
 >=dev-haskell/cabal-syntax-3.16
 >=dev-haskell/cabal-test-3.16
+>=dev-haskell/ghc-lib-9.14
 >=dev-haskell/ghc-lib-parser-9.14
 >=dev-haskell/ghc-lib-parser-ex-9.14
 >=dev-haskell/ghc-platform-9.14
@@ -61,101 +62,13 @@ dev-haskell/witherable-class
 >=dev-haskell/hadrian-9.14
 >=dev-haskell/hlint-3.12
 >=dev-haskell/ghc-exactprint-1.14
+>=dev-haskell/ghc-syntax-highlighter-0.0.15.0
+>=dev-haskell/singletons-base-3.5.1
+>=dev-haskell/singletons-th-3.5.1
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
 # needs ghc-9.12
 >=dev-haskell/ghc-syntax-highlighter-0.0.13.0
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Dead upstream
-# Removal on 2026-12-28.
-dev-haskell/sibe
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Dead upstream, superseded by effectful, polysemy, etc
-# Removal on 2026-12-28.
-dev-haskell/extensible-effects
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Depends on deprecated filepath-bytestring
-# Removal on 2026-12-28.
-dev-vcs/git-annex
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Depends on deprecated filepath-bytestring
-# Removal on 2026-12-28.
-dev-vcs/git-repair
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Deprecated
-# Removal on 2026-12-28.
-dev-haskell/filepath-bytestring
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Deprecated upstream
-# Removal on 2026-12-28.
-dev-haskell/clash-ffi
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-27)
-# Deprecated in favour of call-stack
-# Removal on 2026-12-27.
-dev-haskell/with-location
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-24)
-# Depends on plugins-auto ; dead upstream
-# Removal on 2026-12-24.
-dev-haskell/happstack-plugins
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-24)
-# Dead upstream, depends on plugins which is also dead
-# Removal on 2026-12-24.
-dev-haskell/plugins-auto
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-24)
-# Dead upstream, not compatible with recent packages
-# Removal on 2026-12-24.
-dev-haskell/plugins
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-23)
-# Deprecated
-# Removal on 2026-12-23.
-dev-haskell/haddock-test
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-23)
-# Deprecated in favour of criterion, tasty-bench
-# Removal on 2026-12-23.
-dev-haskell/gauge
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Depends on glfw, which is last-rited
-# Removal on 2026-12-21.
-games-puzzle/bloxorz
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Not compatible with ghc 9.*
-# Removal on 2026-12-21.
-dev-haskell/glfw
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Depends on cipher-aes128 which is lastrited
-# Removal on 2026-12-21.
-dev-haskell/drbg
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Upstream archived in 2023. Doesn't compile anymore.
-# Removal on 2026-12-21.
-dev-haskell/cipher-aes128
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Deprecated
-# Removal on 2026-12-21.
-dev-util/nixfmt
-
-# GdeVolpiano <xavier@wheredoibegin.fr> (2026-11-20)
-#
-# dev-haskell/base-noprelude is not compatible with ghc 9.* versions
-# Remove 2026-12-20
-dev-haskell/base-noprelude
 
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
@@ -324,9 +237,11 @@ dev-haskell/country-codes
 >=dev-haskell/ghc-lib-parser-9.12
 >=dev-haskell/ghc-lib-parser-ex-9.12
 >=dev-haskell/cabal-fmt-0.1.12
+>=dev-haskell/cabal-gild-1.8.4.2
 >=dev-haskell/cabal-install-parsers-0.6.2
 >=dev-haskell/stylish-haskell-0.15.0.0
 >=dev-haskell/process-1.6.26
+>=dev-haskell/wuss-2.0.2.7
 
 # hololeap <hololeap@protonmail.com> (2023-10-15)
 # This package currently depends on an outdated version of
