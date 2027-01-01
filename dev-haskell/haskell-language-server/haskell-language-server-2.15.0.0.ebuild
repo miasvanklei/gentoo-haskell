@@ -16,9 +16,11 @@ HOMEPAGE="https://github.com/haskell/haskell-language-server#readme"
 LICENSE="Apache-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'fourmolu        ^>= 0.14 || ^>= 0.15 || ^>= 0.16 || ^>=0.17 || ^>=0.18 || ^>=0.19 || ^>=0.20' 'fourmolu >= 0.14'
+	'ormolu          ^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8' 'ormolu >=0.5.3'
+)
 
-# Disabled:
-# - hls_plugins_fourmolu: Requires masked package fourmolu
 IUSE="
 	examples
 	ghcide-bench
@@ -37,6 +39,7 @@ IUSE="
 	+hls_plugins_explicit-fields
 	+hls_plugins_explicit-fixity
 	+hls_plugins_export
+	hls_plugins_fourmolu
 	+hls_plugins_gadt
 	+hls_plugins_hlint
 	+hls_plugins_import-lens
@@ -73,8 +76,6 @@ CABAL_TEST_REQUIRED_BINS=(
 	haskell-language-server
 )
 
-# Disabled:
-# hls_plugins_fourmolu? ( )
 RDEPEND="
 	dev-haskell/aeson:=[profile?]
 	dev-haskell/aeson-pretty:=[profile?]
@@ -199,6 +200,12 @@ RDEPEND="
 		dev-haskell/lens:=[profile?]
 		dev-haskell/text-rope:=[profile?]
 	)
+	hls_plugins_fourmolu? (
+		>=dev-haskell/fourmolu-0.14:=[profile?] <dev-haskell/fourmolu-0.22
+		dev-haskell/lens:=[profile?]
+		>=dev-haskell/process-extras-0.7.1:=[profile?]
+		dev-haskell/yaml:=[profile?]
+	)
 	hls_plugins_gadt? (
 		dev-haskell/aeson:=[profile?]
 		dev-haskell/ghc-exactprint:=[profile?]
@@ -229,7 +236,8 @@ RDEPEND="
 		dev-haskell/unordered-containers:=[profile?]
 	)
 	hls_plugins_ormolu? (
-		>=dev-haskell/ormolu-0.1.2:=[profile?] <dev-haskell/ormolu-0.9:=[profile?]
+		dev-haskell/extra:=[profile?]
+		>=dev-haskell/ormolu-0.5.3:=[profile?] <dev-haskell/ormolu-0.10
 		>=dev-haskell/process-extras-0.7.1:=[profile?]
 	)
 	hls_plugins_overloaded-record-dot? (
@@ -320,6 +328,7 @@ src_configure() {
 		$(cabal_flag hls_plugins_explicit-fields explicitFields)
 		$(cabal_flag hls_plugins_explicit-fixity explicitFixity)
 		$(cabal_flag hls_plugins_export export)
+		$(cabal_flag hls_plugins_fourmolu fourmolu)
 		$(cabal_flag hls_plugins_gadt gadt)
 		$(cabal_flag hls_plugins_hlint hlint)
 		$(cabal_flag hls_plugins_import-lens importLens)
@@ -340,9 +349,6 @@ src_configure() {
 		$(cabal_flag ghcide-bench)
 		$(cabal_flag ghcide-bench-lib)
 		$(cabal_flag ghcide-test-exe test-exe)
-
-		# Disabled plugins
-		--flag=-fourmolu
 
 		# Unwanted misc flags
 		--flag=-dynamic

@@ -20,16 +20,6 @@
 >=dev-haskell/cabal-3.18
 >=dev-haskell/hooks-exe-3.18
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-12-02)
-# Superseded by OverloadedRecordDot / OverlodedRecordUpdate
-# Removal on 2027-01-01.
-dev-haskell/record-dot-preprocessor
-
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-30)
-# Deprecated
-# Removal on 2026-12-30.
-dev-haskell/witherable-class
-
 # Sergey Alirzaev <l29ah@riseup.net> (2026-12-01)
 # These package versions depend on a minimum GHC of 9.14, which is still
 # considered experimental.
@@ -155,12 +145,6 @@ net-irc/glirc
 # 2.15 to ease burden on Portage resolver.
 >=dev-haskell/quickcheck-2.15
 
-# Jack Todaro <solpeth@posteo.org> (2025-02-01)
-# Unmaintained upstream. Depends on older version of shakespeare.
-# No reverse dependencies.
-# Removal on 2025-03-03.
-dev-haskell/country-codes
-
 # Mark Wright <gienah@gentoo.org> (2025-01-29)
 #
 # These package versions depend on a minimum GHC of 9.12, which is still
@@ -242,6 +226,8 @@ dev-haskell/country-codes
 >=dev-haskell/stylish-haskell-0.15.0.0
 >=dev-haskell/process-1.6.26
 >=dev-haskell/wuss-2.0.2.7
+>=dev-haskell/ormolu-0.7.5.0
+>=dev-haskell/fourmolu-0.16.0.0
 
 # hololeap <hololeap@protonmail.com> (2023-10-15)
 # This package currently depends on an outdated version of
@@ -258,8 +244,6 @@ dev-haskell/ghcide-test-utils
 # Since some other HLS plugins require >=ghc-lib-parser-9.6 we will
 # mask ormolu and fourmolu, plus their respective HLS plugins, until
 # >=text-2 is keyworded and the situation improves.
-dev-haskell/ormolu
-dev-haskell/fourmolu
 dev-haskell/hls-ormolu-plugin
 dev-haskell/hls-fourmolu-plugin
 

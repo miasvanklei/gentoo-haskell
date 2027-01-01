@@ -6,6 +6,7 @@
 		<name>Gentoo Haskell</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="hackage">witherable-class</remote-id>
+		<remote-id type="hackage">twain</remote-id>
+		<remote-id type="github">alexmingoia/twain</remote-id>
 	</upstream>
 </pkgmetadata>
